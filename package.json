@@ -9,16 +9,19 @@
     "claude",
     "cline"
   ],
-  "homepage": "https://github.com/Coding-Solo/godot-mcp",
+  "homepage": "https://github.com/julian-perge/godot-mcp",
   "bugs": {
-    "url": "https://github.com/Coding-Solo/godot-mcp/issues"
+    "url": "https://github.com/julian-perge/godot-mcp/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Coding-Solo/godot-mcp.git"
+    "url": "https://github.com/julian-perge/godot-mcp.git"
   },
   "license": "MIT",
-  "author": "Solomon Elias <solomon@sippy.ai>",
+  "author": "Julian Perge (https://github.com/julian-perge)",
+  "contributors": [
+    "Solomon Elias <solomon@sippy.ai>"
+  ],
   "type": "module",
   "bin": {
     "godot-mcp": "./build/index.js"
