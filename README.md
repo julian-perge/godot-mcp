@@ -1,15 +1,9 @@
 # Godot MCP
 
-[![Github-sponsors](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=#EA4AAA)](https://github.com/sponsors/Coding-Solo)
-
 [![](https://badge.mcpx.dev?type=server 'MCP Server')](https://modelcontextprotocol.io/introduction)
 [![Made with Godot](https://img.shields.io/badge/Made%20with-Godot-478CBF?style=flat&logo=godot%20engine&logoColor=white)](https://godotengine.org)
 [![](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white 'Node.js')](https://nodejs.org/en/download/)
 [![](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white 'TypeScript')](https://www.typescriptlang.org/)
-
-[![](https://img.shields.io/github/last-commit/Coding-Solo/godot-mcp 'Last Commit')](https://github.com/Coding-Solo/godot-mcp/commits/main)
-[![](https://img.shields.io/github/stars/Coding-Solo/godot-mcp 'Stars')](https://github.com/Coding-Solo/godot-mcp/stargazers)
-[![](https://img.shields.io/github/forks/Coding-Solo/godot-mcp 'Forks')](https://github.com/Coding-Solo/godot-mcp/network/members)
 [![](https://img.shields.io/badge/License-MIT-red.svg 'MIT License')](https://opensource.org/licenses/MIT)
 
 
@@ -54,6 +48,8 @@
 ```
 
 A Model Context Protocol (MCP) server for interacting with the Godot game engine.
+
+[Julian Perge](https://github.com/julian-perge) maintains this fork at [julian-perge/godot-mcp](https://github.com/julian-perge/godot-mcp). It started from [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp) by Solomon Elias, and it includes pull requests that community members opened there. Their authors stay in the git history.
 
 ## Introduction
 
@@ -274,18 +270,29 @@ With neither `test` nor `dir`, GUT runs what `.gutconfig.json` lists. One run ha
 
 ## Quick Start
 
+Run this fork from a local clone:
+
+```bash
+git clone https://github.com/julian-perge/godot-mcp.git
+cd godot-mcp
+bun install
+bun run build
+```
+
+Use the absolute path of your clone in place of `/path/to/godot-mcp` below.
+
 ### Claude Code
 
 ```bash
-claude mcp add godot -- bunx @coding-solo/godot-mcp
+claude mcp add godot -- bun /path/to/godot-mcp/build/index.js
 ```
 
-That's it. Restart Claude Code and your Godot MCP tools are available.
+Restart Claude Code and your Godot MCP tools are available.
 
 With environment variables:
 
 ```bash
-claude mcp add godot -e GODOT_PATH=/path/to/godot -e DEBUG=true -- bunx @coding-solo/godot-mcp
+claude mcp add godot -e GODOT_PATH=/path/to/godot -e DEBUG=true -- bun /path/to/godot-mcp/build/index.js
 ```
 
 <details>
@@ -297,8 +304,8 @@ Add to your Cline MCP settings file (`~/Library/Application Support/Code/User/gl
 {
   "mcpServers": {
     "godot": {
-      "command": "bunx",
-      "args": ["@coding-solo/godot-mcp"],
+      "command": "bun",
+      "args": ["/path/to/godot-mcp/build/index.js"],
       "env": {
         "DEBUG": "true"
       },
@@ -340,7 +347,7 @@ Add to your Cline MCP settings file (`~/Library/Application Support/Code/User/gl
 3. Fill out the form:
    - Name: `godot`
    - Type: `command`
-   - Command: `bunx @coding-solo/godot-mcp`
+   - Command: `bun /path/to/godot-mcp/build/index.js`
 4. Click "Add"
 5. You may need to press the refresh button in the top right corner of the MCP server card to populate the tool list
 
@@ -352,8 +359,8 @@ Create a file at `.cursor/mcp.json` in your project directory:
 {
   "mcpServers": {
     "godot": {
-      "command": "bunx",
-      "args": ["@coding-solo/godot-mcp"],
+      "command": "bun",
+      "args": ["/path/to/godot-mcp/build/index.js"],
       "env": {
         "DEBUG": "true"
       }
@@ -373,8 +380,8 @@ For any MCP-compatible client, use this configuration:
 {
   "mcpServers": {
     "godot": {
-      "command": "bunx",
-      "args": ["@coding-solo/godot-mcp"],
+      "command": "bun",
+      "args": ["/path/to/godot-mcp/build/index.js"],
       "env": {
         "GODOT_PATH": "/path/to/godot",
         "DEBUG": "true"
@@ -395,16 +402,9 @@ For any MCP-compatible client, use this configuration:
 | `GODOT_MCP_HARNESS_TITLE` | The window title of a game that runs under the harness. The harness reads it, and the server passes its own environment to the game, so it works for `run_project`, `run_scene` and a launcher of its own. When it is unset or empty, the title stays the project's own |
 
 <details>
-<summary><strong>Building from Source</strong></summary>
+<summary><strong>Running the Tests</strong></summary>
 
-```bash
-git clone https://github.com/Coding-Solo/godot-mcp.git
-cd godot-mcp
-bun install
-bun run build
-```
-
-Then point your MCP client at `bun /path/to/godot-mcp/build/index.js` instead of `bunx`, for example `claude mcp add godot -- bun /path/to/godot-mcp/build/index.js`. `bun run test` runs the tests, and the `run_scene` test only runs when `GODOT_PATH` is set.
+`bun run test` builds the server and runs the tests. The `run_scene` test only runs when `GODOT_PATH` is set.
 
 </details>
 
