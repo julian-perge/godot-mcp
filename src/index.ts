@@ -122,7 +122,7 @@ const runProjectSchema = z.object({
   scene: z.string().optional().describe('Optional: Specific scene to run'),
   args: z.array(z.string()).optional().describe('Optional: Arguments for the game, e.g. ["--battle=1009"]. They are passed after "--", so the game reads them with OS.get_cmdline_user_args() and they cannot change engine options.'),
   harness: z.boolean().optional().describe('Optional: Run the game under the godot-mcp harness main loop so capture_screenshot, simulate_input, inspect_node and inspect_tree work (default: true). Nothing is written to the project. Set false for a project with its own main loop type.'),
-  embedded: z.boolean().optional().describe('Optional: macOS only (default: false). Run the game with no window, through Godot\'s undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness.'),
+  embedded: z.boolean().optional().describe('Optional: macOS only (default: false). Run the game with no window, through Godot\'s undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness, and from Godot 4.8 on the Forward+ or Mobile renderer.'),
 });
 type RunProjectArgs = z.infer<typeof runProjectSchema>;
 
@@ -132,7 +132,7 @@ const runSceneSchema = z.object({
   timeoutMs: z.number().int().min(1).max(MAX_SCENE_TIMEOUT_MS).optional().describe('Time in milliseconds before the scene is stopped automatically (default: 30000)'),
   args: z.array(z.string()).optional().describe('Optional: Arguments for the game, e.g. ["--battle=1009"]. They are passed after "--", so the game reads them with OS.get_cmdline_user_args() and they cannot change engine options.'),
   harness: z.boolean().optional().describe('Optional: Run the game under the godot-mcp harness main loop so capture_screenshot, simulate_input, inspect_node and inspect_tree work (default: true). Nothing is written to the project. Set false for a project with its own main loop type.'),
-  embedded: z.boolean().optional().describe('Optional: macOS only (default: false). Run the game with no window, through Godot\'s undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness.'),
+  embedded: z.boolean().optional().describe('Optional: macOS only (default: false). Run the game with no window, through Godot\'s undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness, and from Godot 4.8 on the Forward+ or Mobile renderer.'),
 });
 type RunSceneArgs = z.infer<typeof runSceneSchema>;
 
@@ -587,16 +587,17 @@ class GodotServer {
   }
 
   /**
-   * Check if the Godot version is 4.4 or later
+   * Check if the Godot version is 4.x or later
    * @param version The Godot version string
-   * @returns True if the version is 4.4 or later
+   * @param minMinor The lowest 4.x minor version that counts
+   * @returns True if the version is 4.minMinor or later
    */
-  private isGodot44OrLater(version: string): boolean {
+  private isGodot4OrLater(version: string, minMinor: number): boolean {
     const match = version.match(/^(\d+)\.(\d+)/);
     if (match) {
       const major = parseInt(match[1], 10);
       const minor = parseInt(match[2], 10);
-      return major > 4 || (major === 4 && minor >= 4);
+      return major > 4 || (major === 4 && minor >= minMinor);
     }
     return false;
   }
@@ -1390,6 +1391,11 @@ class GodotServer {
     // so this mode relies on the -d above.
     if (options.embedded) {
       spawnArgs.push('--embedded');
+      const { stdout: version } = await execFileAsync(this.godotPath!, ['--version']);
+      if (this.isGodot4OrLater(version.trim(), 8)) {
+        // Godot 4.8 refuses --embedded without both, and in 4.7 --wid takes the Compatibility renderer's window size away: https://github.com/godotengine/godot/blob/4.8-stable/main/main.cpp#L2064
+        spawnArgs.push('--wid', '1', '--editor-pid', String(process.pid));
+      }
     }
     const env = { ...process.env };
     let harness: GodotProcess['harness'];
@@ -2841,7 +2847,7 @@ class GodotServer {
       const { stdout: versionOutput } = await execFileAsync(this.godotPath!, ['--version']);
       const version = versionOutput.trim();
 
-      if (!this.isGodot44OrLater(version)) {
+      if (!this.isGodot4OrLater(version, 4)) {
         return this.createErrorResponse(
           `UIDs are only supported in Godot 4.4 or later. Current version: ${version}`,
           [
@@ -2960,7 +2966,7 @@ class GodotServer {
       const { stdout: versionOutput } = await execFileAsync(this.godotPath!, ['--version']);
       const version = versionOutput.trim();
 
-      if (!this.isGodot44OrLater(version)) {
+      if (!this.isGodot4OrLater(version, 4)) {
         return this.createErrorResponse(
           `UIDs are only supported in Godot 4.4 or later. Current version: ${version}`,
           [

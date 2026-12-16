@@ -294,6 +294,18 @@ test('run_scene with embedded runs a game with no window', {
 
     const screenshot = await client.callTool({ name: 'capture_screenshot', arguments: {} });
     assert.ok(screenshot.content.some((item) => item.type === 'image'), getText(screenshot));
+
+    const button = await client.callTool({ name: 'inspect_node', arguments: { path: 'CloseButton' } });
+    assert.notEqual(button.isError, true, getText(button));
+    const [x, y] = JSON.parse(getText(button)).center;
+    const clicked = await client.callTool({ name: 'simulate_input', arguments: { commands: [{ type: 'click', x, y }, { type: 'wait', duration_ms: 100 }] } });
+    assert.notEqual(clicked.isError, true, getText(clicked));
+    const afterClick = await client.callTool({
+      name: 'inspect_node',
+      arguments: { path: '/root/SmokeTest', props: ['mouse_position', 'close_presses'] },
+    });
+    assert.notEqual(afterClick.isError, true, getText(afterClick));
+    assert.deepEqual(JSON.parse(getText(afterClick)).props, { mouse_position: `Vector2(${x}, ${y})`, close_presses: '1' });
   } finally {
     try {
       await client.callTool({ name: 'stop_project', arguments: {} });

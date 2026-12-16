@@ -235,6 +235,8 @@ Pass `embedded: true` to `run_project` or `run_scene` on macOS to drive a game w
 
 The mode is undocumented and can change with an engine upgrade, and it needs the harness. The window size cannot change, so the game keeps its project's window size.
 
+From Godot 4.8 on, embedded runs need the Forward+ or Mobile renderer. Under the Compatibility renderer, Godot 4.8 gives the game a 0x0 window, so screenshots come out blank and clicks miss. Run a Compatibility project in a normal window instead.
+
 ### Run GUT Tests
 
 `run_gut_tests` runs [GUT](https://github.com/bitwes/Gut) through `res://addons/gut/gut_cmdln.gd`, waits for it, and returns the output. The call fails when GUT exits non-zero, which it does when a test fails.
@@ -405,6 +407,8 @@ For any MCP-compatible client, use this configuration:
 <summary><strong>Running the Tests</strong></summary>
 
 `bun run test` builds the server and runs the tests. The `run_scene` test only runs when `GODOT_PATH` is set.
+
+Last tested with Godot 4.8 (`4.8.stable.official.6b1d9928d`) and 4.7.2, on macOS.
 
 </details>
 
