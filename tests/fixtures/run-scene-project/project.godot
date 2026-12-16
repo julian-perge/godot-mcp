@@ -12,3 +12,4 @@ window/size/viewport_height=180
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.macos="mobile"

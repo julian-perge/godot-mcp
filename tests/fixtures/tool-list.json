@@ -42,7 +42,7 @@
         },
         "embedded": {
           "type": "boolean",
-          "description": "Optional: macOS only (default: false). Run the game with no window, through Godot's undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness."
+          "description": "Optional: macOS only (default: false). Run the game with no window, through Godot's undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness, and from Godot 4.8 on the Forward+ or Mobile renderer."
         }
       },
       "required": [
@@ -83,7 +83,7 @@
         },
         "embedded": {
           "type": "boolean",
-          "description": "Optional: macOS only (default: false). Run the game with no window, through Godot's undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness."
+          "description": "Optional: macOS only (default: false). Run the game with no window, through Godot's undocumented --embedded editor mode. It never takes focus, get_global_mouse_position() follows simulate_input so warpMouse is not needed, and capture_screenshot works with nothing on screen. Needs the harness, and from Godot 4.8 on the Forward+ or Mobile renderer."
         }
       },
       "required": [
