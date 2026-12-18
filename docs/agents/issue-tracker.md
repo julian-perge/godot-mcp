@@ -4,7 +4,7 @@ Tasks for this repo are GitHub issues. Read and write them with the `gh` CLI. [W
 
 ## Conventions
 
-- **Read an issue**: `gh issue view <n> --comments`.
+- **Read an issue**: `gh issue view <n> --json title,body,comments`.
 - **Read a pull request**: `gh pr view <n>`, and `gh pr checks <n>` for its checks.
 - **List issues**: `gh issue list --state open --json number,title,body,labels` with `--label` filters.
 - **Multi-line bodies**: `--body-file -` with a heredoc.
